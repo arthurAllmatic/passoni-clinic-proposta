@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Proposta Comercial — Agente de IA para Triagem Capilar Inteligente | Passoni Clinic" />
+<title>Proposta Comercial · Allmatic Brasil × Passoni Clinic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+  /* ============ RESET ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a0805;
+    color: #f5efe6;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* ============ TOKENS ============ */
+  :root {
+    --black: #0a0805;
+    --black-soft: #14110b;
+    --black-card: #1a1610;
+    --champagne: #d4af7a;
+    --champagne-light: #e6c897;
+    --champagne-dark: #a8895b;
+    --gold: #c9a572;
+    --offwhite: #f5efe6;
+    --offwhite-dim: #d8cfc1;
+    --text-muted: #8c8579;
+    --border: rgba(212, 175, 122, 0.18);
+    --border-strong: rgba(212, 175, 122, 0.35);
+    --shadow-gold: 0 20px 60px -20px rgba(212, 175, 122, 0.35);
+    --gradient-gold: linear-gradient(135deg, #d4af7a 0%, #e6c897 50%, #a8895b 100%);
+    --gradient-dark: linear-gradient(180deg, #0a0805 0%, #14110b 100%);
+  }
+
+  /* ============ NOISE / GRAIN ============ */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1000;
+    mix-blend-mode: overlay;
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10, 8, 5, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s ease;
+  }
+  nav.scrolled { padding: 12px 5vw; background: rgba(10, 8, 5, 0.92); }
+  nav .brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-size: 14px;
+    color: var(--champagne);
+    display: flex; align-items: center; gap: 12px;
+  }
+  nav .brand-mark {
+    width: 28px; height: 28px;
+    border: 1.5px solid var(--champagne);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  nav ul {
+    display: flex; list-style: none; gap: 36px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  nav ul a {
+    color: var(--offwhite-dim);
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav ul a:hover { color: var(--champagne); }
+  nav ul a::after {
+    content: '';
+    position: absolute; left: 0; bottom: -6px;
+    width: 0; height: 1px;
+    background: var(--champagne);
+    transition: width 0.3s ease;
+  }
+  nav ul a:hover::after { width: 100%; }
+  nav .nav-toggle { display: none; font-size: 22px; color: var(--champagne); }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    nav .nav-toggle { display: block; }
+  }
+
+  /* ============ CONTAINER ============ */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 5vw; }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 140px 5vw 80px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 20%; right: -10%;
+    width: 50vw; height: 50vw;
+    background: radial-gradient(circle, rgba(212, 175, 122, 0.18) 0%, transparent 60%);
+    filter: blur(60px);
+    z-index: 0;
+    animation: floatGlow 12s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: -10%;
+    width: 40vw; height: 40vw;
+    background: radial-gradient(circle, rgba(168, 137, 91, 0.12) 0%, transparent 60%);
+    filter: blur(80px);
+    z-index: 0;
+  }
+  @keyframes floatGlow {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-20px, 20px) scale(1.05); }
+  }
+
+  .hero-eyebrow {
+    color: var(--champagne);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+    display: flex; align-items: center; gap: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--champagne);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 9vw, 148px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--offwhite);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 8px;
+  }
+  .hero-title .accent {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1.5px var(--champagne-dark);
+    color: transparent;
+  }
+
+  .hero-subtitle {
+    margin-top: 48px;
+    max-width: 620px;
+    font-size: clamp(15px, 1.3vw, 18px);
+    color: var(--offwhite-dim);
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-subtitle strong {
+    color: var(--champagne);
+    font-weight: 500;
+  }
+
+  .hero-meta {
+    margin-top: 64px;
+    display: flex; gap: 64px; flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-meta-item {
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+  }
+  .hero-meta-item .label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .hero-meta-item .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--offwhite);
+    font-weight: 500;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--champagne);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    z-index: 2;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(180deg, var(--champagne) 0%, transparent 100%);
+    animation: scrollLine 2.5s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ============ SECTION BASE ============ */
+  section {
+    padding: 140px 5vw;
+    position: relative;
+  }
+  .section-eyebrow {
+    color: var(--champagne);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--champagne);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 5.5vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--offwhite);
+    margin-bottom: 24px;
+  }
+  .section-title .accent {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .section-lead {
+    max-width: 640px;
+    font-size: clamp(15px, 1.25vw, 17px);
+    color: var(--offwhite-dim);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 72px;
+  }
+
+  /* ============ DESAFIO ============ */
+  .desafio { background: var(--black-soft); }
+  .desafio-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 80px;
+    align-items: start;
+  }
+  .desafio-text p {
+    color: var(--offwhite-dim);
+    line-height: 1.85;
+    margin-bottom: 22px;
+    font-weight: 300;
+    font-size: 16px;
+  }
+  .desafio-text p strong { color: var(--champagne); font-weight: 500; }
+  .desafio-pains {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .pain-card {
+    border: 1px solid var(--border);
+    background: rgba(20, 17, 11, 0.5);
+    padding: 28px 32px;
+    border-radius: 4px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+  }
+  .pain-card:hover {
+    border-color: var(--champagne);
+    transform: translateX(8px);
+    background: rgba(212, 175, 122, 0.04);
+  }
+  .pain-number {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--champagne);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .pain-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--offwhite);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .pain-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .desafio-grid { grid-template-columns: 1fr; gap: 50px; }
+  }
+
+  /* ============ SOLUÇÃO ============ */
+  .solucao { position: relative; overflow: hidden; }
+  .solucao::before {
+    content: 'IA';
+    position: absolute; top: -10%; right: -5%;
+    font-family: 'Playfair Display', serif;
+    font-size: 50vw;
+    font-weight: 900;
+    color: rgba(212, 175, 122, 0.025);
+    line-height: 0.8;
+    z-index: 0;
+    font-style: italic;
+  }
+  .solucao .container { position: relative; z-index: 1; }
+
+  .solucao-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 90px);
+    line-height: 1;
+    font-weight: 800;
+    margin-bottom: 50px;
+    letter-spacing: -0.015em;
+  }
+  .solucao-headline span { display: block; }
+  .solucao-headline .outline {
+    -webkit-text-stroke: 1.5px var(--champagne);
+    color: transparent;
+  }
+  .solucao-headline .accent {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .solucao-pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 80px;
+  }
+  .pillar {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    transition: all 0.5s ease;
+  }
+  .pillar:hover { border-top-color: var(--champagne); }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--champagne);
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+  }
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--offwhite);
+    margin-bottom: 14px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .pillar-desc {
+    color: var(--offwhite-dim);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  @media (max-width: 900px) {
+    .solucao-pillars { grid-template-columns: 1fr; gap: 30px; }
+  }
+
+  /* ============ ARQUITETURA ============ */
+  .arquitetura { background: var(--black-soft); }
+  .flow {
+    margin-top: 60px;
+    position: relative;
+  }
+  .flow-steps {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    position: relative;
+  }
+  .flow-steps::before {
+    content: '';
+    position: absolute;
+    top: 36px; left: 5%; right: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--champagne) 20%, var(--champagne) 80%, transparent);
+    z-index: 0;
+  }
+  .flow-step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .flow-icon {
+    width: 72px; height: 72px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: var(--black);
+    border: 1.5px solid var(--champagne);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    color: var(--champagne);
+    transition: all 0.5s ease;
+    position: relative;
+  }
+  .flow-step:hover .flow-icon {
+    transform: scale(1.1);
+    background: var(--champagne);
+    color: var(--black);
+    box-shadow: var(--shadow-gold);
+  }
+  .flow-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--offwhite);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .flow-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  @media (max-width: 900px) {
+    .flow-steps { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .flow-steps::before { display: none; }
+  }
+
+  /* ============ ENTREGÁVEIS ============ */
+  .entregaveis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .entregavel {
+    background: var(--black-card);
+    border: 1px solid var(--border);
+    padding: 48px 44px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .entregavel::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 1px;
+    background: var(--gradient-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s ease;
+  }
+  .entregavel:hover {
+    transform: translateY(-6px);
+    border-color: var(--champagne);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 0 30px -10px rgba(212, 175, 122, 0.2);
+  }
+  .entregavel:hover::before { transform: scaleX(1); }
+  .entregavel-icon {
+    width: 56px; height: 56px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(212, 175, 122, 0.12), rgba(212, 175, 122, 0.04));
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--champagne);
+    font-size: 22px;
+    margin-bottom: 28px;
+  }
+  .entregavel-num {
+    position: absolute;
+    top: 28px; right: 32px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--champagne-dark);
+    letter-spacing: 0.1em;
+  }
+  .entregavel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--offwhite);
+    margin-bottom: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .entregavel-desc {
+    color: var(--offwhite-dim);
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .entregavel-list {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+  .entregavel-list li {
+    color: var(--offwhite-dim);
+    font-size: 13.5px;
+    padding: 8px 0 8px 22px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .entregavel-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 16px;
+    width: 10px; height: 1px;
+    background: var(--champagne);
+  }
+  @media (max-width: 900px) {
+    .entregaveis-grid { grid-template-columns: 1fr; }
+    .entregavel { padding: 36px 28px; }
+  }
+
+  /* ============ CRONOGRAMA ============ */
+  .cronograma { background: var(--black-soft); }
+  .timeline {
+    margin-top: 60px;
+    position: relative;
+    padding-left: 60px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--champagne) 10%, var(--champagne) 90%, transparent);
+  }
+  .tl-item {
+    position: relative;
+    padding: 0 0 60px 60px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -47px; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--black-soft);
+    border: 2px solid var(--champagne);
+    box-shadow: 0 0 0 6px var(--black-soft), 0 0 0 7px rgba(212, 175, 122, 0.2);
+    transition: all 0.4s;
+  }
+  .tl-item:hover::before {
+    background: var(--champagne);
+    transform: scale(1.2);
+  }
+  .tl-week {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--champagne);
+    margin-bottom: 6px;
+    letter-spacing: 0.1em;
+  }
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--offwhite);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .tl-desc {
+    color: var(--offwhite-dim);
+    font-size: 15px;
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 720px;
+  }
+  .tl-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .tl-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    border: 1px solid var(--border-strong);
+    padding: 6px 12px;
+    border-radius: 99px;
+  }
+  @media (max-width: 700px) {
+    .timeline { padding-left: 40px; }
+    .timeline::before { left: 10px; }
+    .tl-item { padding-left: 30px; }
+    .tl-item::before { left: -33px; }
+  }
+
+  /* ============ INVESTIMENTO ============ */
+  .investimento { position: relative; overflow: hidden; }
+  .investimento::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw; height: 80vw;
+    max-width: 900px; max-height: 900px;
+    background: radial-gradient(circle, rgba(212, 175, 122, 0.08) 0%, transparent 60%);
+    filter: blur(60px);
+    z-index: 0;
+  }
+  .investimento .container { position: relative; z-index: 1; }
+
+  .invest-cards {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .invest-card {
+    background: var(--black-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  .invest-card:hover {
+    border-color: var(--champagne);
+    transform: translateY(-4px);
+  }
+  .invest-card.featured {
+    background: linear-gradient(180deg, rgba(212, 175, 122, 0.08), rgba(212, 175, 122, 0.02));
+    border-color: var(--champagne);
+  }
+  .invest-card.featured::before {
+    content: 'IMPLEMENTAÇÃO';
+    position: absolute;
+    top: 24px; right: 24px;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--champagne);
+    background: rgba(212, 175, 122, 0.1);
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 99px;
+  }
+  .invest-card.recurring::before {
+    content: 'RECORRÊNCIA';
+    position: absolute;
+    top: 24px; right: 24px;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    background: rgba(140, 133, 121, 0.08);
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+  }
+  .invest-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .invest-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 84px);
+    line-height: 1;
+    font-weight: 800;
+    color: var(--offwhite);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .invest-card.featured .invest-amount {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .invest-currency {
+    font-size: 18px;
+    color: var(--champagne-dark);
+    font-weight: 400;
+    font-style: italic;
+    margin-right: 8px;
+  }
+  .invest-period {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 6px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  .invest-desc {
+    color: var(--offwhite-dim);
+    font-size: 14.5px;
+    line-height: 1.75;
+    font-weight: 300;
+    margin: 24px 0 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .invest-includes h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--champagne);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .invest-includes ul {
+    list-style: none;
+  }
+  .invest-includes li {
+    color: var(--offwhite-dim);
+    font-size: 14px;
+    padding: 8px 0 8px 24px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .invest-includes li::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0; top: 9px;
+    color: var(--champagne);
+    font-size: 11px;
+  }
+
+  .invest-summary {
+    margin-top: 64px;
+    padding: 40px 48px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: rgba(212, 175, 122, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .invest-summary-text {
+    flex: 1; min-width: 280px;
+  }
+  .invest-summary-text h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--offwhite);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .invest-summary-text p {
+    color: var(--offwhite-dim);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .invest-summary-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--champagne);
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  @media (max-width: 900px) {
+    .invest-cards { grid-template-columns: 1fr; }
+    .invest-card { padding: 40px 28px; }
+    .invest-summary { padding: 28px; flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ============ POR QUE NÓS ============ */
+  .porque { background: var(--black-soft); }
+  .porque-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .person {
+    background: var(--black-card);
+    border: 1px solid var(--border);
+    padding: 48px 44px;
+    border-radius: 8px;
+    position: relative;
+    transition: all 0.5s ease;
+  }
+  .person:hover {
+    border-color: var(--champagne);
+    transform: translateY(-4px);
+  }
+  .person-mark {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 80px;
+    color: var(--champagne);
+    line-height: 0.5;
+    height: 30px;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .person-role {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .person-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--offwhite);
+    margin-bottom: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .person-bio {
+    color: var(--offwhite-dim);
+    font-size: 15px;
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .person-tags {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .person-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--offwhite-dim);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+  @media (max-width: 900px) {
+    .porque-grid { grid-template-columns: 1fr; }
+    .person { padding: 36px 28px; }
+  }
+
+  /* ============ CTA ============ */
+  .cta {
+    text-align: center;
+    padding: 160px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60vw; height: 60vw;
+    max-width: 700px; max-height: 700px;
+    background: radial-gradient(circle, rgba(212, 175, 122, 0.15) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: 0;
+  }
+  .cta .container { position: relative; z-index: 1; }
+  .cta-eyebrow {
+    color: var(--champagne);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .cta-eyebrow::before, .cta-eyebrow::after {
+    content: '';
+    width: 36px; height: 1px;
+    background: var(--champagne);
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 7vw, 110px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--offwhite);
+    margin-bottom: 32px;
+    font-weight: 900;
+  }
+  .cta-title .accent {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .cta-text {
+    max-width: 620px;
+    margin: 0 auto 56px;
+    color: var(--offwhite-dim);
+    font-size: 17px;
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .cta-buttons {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn {
+    padding: 20px 40px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    display: inline-flex; align-items: center; gap: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--gradient-gold);
+    color: var(--black);
+    box-shadow: var(--shadow-gold);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 60px -15px rgba(212, 175, 122, 0.6);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--champagne);
+    border: 1px solid var(--champagne);
+  }
+  .btn-secondary:hover {
+    background: var(--champagne);
+    color: var(--black);
+    transform: translateY(-3px);
+  }
+  .btn i { font-size: 16px; }
+
+  .cta-contact {
+    margin-top: 80px;
+    padding-top: 56px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: center; gap: 64px; flex-wrap: wrap;
+  }
+  .contact-block {
+    text-align: left;
+  }
+  .contact-block .label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .contact-block .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--offwhite);
+    font-weight: 500;
+  }
+  .contact-block .value a {
+    transition: color 0.3s;
+  }
+  .contact-block .value a:hover { color: var(--champagne); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 40px 5vw;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  footer span { color: var(--champagne); }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.delay-1 { transition-delay: 0.1s; }
+  .reveal.delay-2 { transition-delay: 0.2s; }
+  .reveal.delay-3 { transition-delay: 0.3s; }
+  .reveal.delay-4 { transition-delay: 0.4s; }
+  .reveal.delay-5 { transition-delay: 0.5s; }
+  .reveal.delay-6 { transition-delay: 0.6s; }
+
+  /* ============ BRIDGE / TRANSIÇÃO ============ */
+  .bridge {
+    padding: 90px 5vw;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+  }
+  .bridge::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70vw; height: 70vw;
+    max-width: 800px; max-height: 800px;
+    background: radial-gradient(circle, rgba(212, 175, 122, 0.05) 0%, transparent 60%);
+    filter: blur(60px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bridge-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .bridge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    font-weight: 600;
+    margin-bottom: 26px;
+    padding: 8px 20px;
+    border: 1px solid var(--border-strong);
+    border-radius: 99px;
+    background: rgba(212, 175, 122, 0.04);
+  }
+  .bridge-tag .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--champagne);
+    animation: dotPulse 2s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 12px var(--champagne); }
+  }
+  .bridge-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.2vw, 42px);
+    line-height: 1.25;
+    color: var(--offwhite);
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.01em;
+    margin-bottom: 36px;
+  }
+  .bridge-quote .accent {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+  .bridge-quote .em {
+    color: var(--champagne);
+    font-weight: 600;
+    font-style: normal;
+  }
+  .bridge-arrow {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--champagne);
+    text-decoration: none;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+  }
+  .bridge-arrow:hover { transform: translateY(6px); }
+  .bridge-arrow .next-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .bridge-arrow .next-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--offwhite);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .bridge-arrow .arrow-icon {
+    margin-top: 12px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--champagne);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    animation: arrowBounce 2.2s ease-in-out infinite;
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+  .bridge-line {
+    width: 1px;
+    height: 60px;
+    margin: 0 auto 32px;
+    background: linear-gradient(180deg, transparent, var(--champagne) 50%, transparent);
+    position: relative;
+  }
+  .bridge-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 3px; height: 16px;
+    background: var(--champagne);
+    border-radius: 99px;
+    animation: lineSlide 2.4s ease-in-out infinite;
+  }
+  @keyframes lineSlide {
+    0% { top: 0; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { top: calc(100% - 16px); opacity: 0; }
+  }
+  @media (max-width: 700px) {
+    .bridge { padding: 64px 5vw; }
+  }
+
+  /* ============ PROGRESS BAR ============ */
+  .progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px;
+    background: var(--gradient-gold);
+    z-index: 101;
+    width: 0%;
+    transition: width 0.1s ease;
+  }
+
+  /* ============ MISC ============ */
+  ::selection { background: var(--champagne); color: var(--black); }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--champagne-dark); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--champagne); }
+</style>
+</head>
+
+<body>
+
+<!-- Progress Bar -->
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="brand">
+    <div class="brand-mark">A</div>
+    <span>ALLMATIC · PASSONI</span>
+  </div>
+  <ul>
+    <li><a href="#desafio">Desafio</a></li>
+    <li><a href="#solucao">Solução</a></li>
+    <li><a href="#entregaveis">Entregáveis</a></li>
+    <li><a href="#cronograma">Cronograma</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+    <li><a href="#aceite">Aceite</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Proposta Comercial · 2026</div>
+  <h1 class="hero-title">
+    <span>TRIAGEM</span>
+    <span class="accent">inteligente</span>
+    <span>PARA SAÚDE</span>
+    <span class="outline">CAPILAR</span>
+  </h1>
+  <p class="hero-subtitle">
+    Um <strong>Agente de IA proprietário</strong> que transforma cada novo lead em uma jornada
+    consultiva — combinando a árvore de decisão clínica do <strong>José Antonio Curti</strong>
+    com o expertise diagnóstico da <strong>Dra. Luciana Passoni</strong> em uma experiência
+    digital à altura da <strong>Passoni Clinic</strong>.
+  </p>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="label">Cliente</div>
+      <div class="value">Passoni Clinic</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="label">Escopo</div>
+      <div class="value">Agente de IA · Web · WhatsApp</div>
+    </div>
+    <div class="hero-meta-item">
+      <div class="label">Entrega Estimada</div>
+      <div class="value">6 a 8 semanas</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>EXPLORAR</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- BRIDGE 1 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo 01</div>
+    <p class="bridge-quote">
+      Toda transformação começa<br/>
+      com um <span class="accent">diagnóstico honesto</span>.
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#desafio" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">O Desafio</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- DESAFIO -->
+<section class="desafio" id="desafio">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">01 · O Desafio</div>
+      <h2 class="section-title">A triagem capilar<br/>é o <span class="accent">primeiro toque</span><br/>da sua marca.</h2>
+      <p class="section-lead">
+        Cada lead que chega à Passoni Clinic carrega uma história única —
+        queixas, histórico, hábitos, expectativas. Hoje, esse trabalho
+        depende de pessoas, agendas e janelas de atendimento limitadas.
+        O resultado é previsível: <strong style="color:var(--champagne)">fila</strong>,
+        <strong style="color:var(--champagne)">tempo de resposta longo</strong> e
+        <strong style="color:var(--champagne)">leads frios</strong>.
+      </p>
+    </div>
+
+    <div class="desafio-grid">
+      <div class="desafio-text reveal delay-1">
+        <p>
+          A Passoni Clinic é referência em <strong>ciência capilar de alto padrão</strong>.
+          O posicionamento exige que a primeira interação seja igualmente refinada,
+          rápida e diagnosticamente precisa — mesmo quando o lead chega às 22h de um sábado.
+        </p>
+        <p>
+          A solução não é um chatbot genérico. É um <strong>agente clínico digital</strong>:
+          conduzido por uma árvore de decisão validada, treinado no idioma médico-estético
+          da clínica e capaz de entregar à equipe um lead pré-qualificado, com tratamento
+          já sugerido e fornecedores parceiros indicados.
+        </p>
+        <p>
+          O resultado: <strong>menos tempo perdido com leads desalinhados</strong>,
+          <strong>mais conversão de pacientes ideais</strong> e uma jornada digital
+          que reforça a autoridade técnica da Dra. Passoni 24 horas por dia.
+        </p>
+      </div>
+
+      <div class="desafio-pains">
+        <div class="pain-card reveal delay-1">
+          <div class="pain-number">— I</div>
+          <div class="pain-title">Tempo de resposta longo</div>
+          <div class="pain-desc">Lead que espera mais de 5 minutos perde até 80% do interesse inicial.</div>
+        </div>
+        <div class="pain-card reveal delay-2">
+          <div class="pain-number">— II</div>
+          <div class="pain-title">Triagem dependente da agenda</div>
+          <div class="pain-desc">Equipe humana com janelas limitadas, sem cobertura noturna ou fim de semana.</div>
+        </div>
+        <div class="pain-card reveal delay-3">
+          <div class="pain-number">— III</div>
+          <div class="pain-title">Falta de padronização</div>
+          <div class="pain-desc">Cada atendente conduz a anamnese de um jeito — o expertise não escala.</div>
+        </div>
+        <div class="pain-card reveal delay-4">
+          <div class="pain-number">— IV</div>
+          <div class="pain-title">Compliance e rastreabilidade</div>
+          <div class="pain-desc">Conversas dispersas em apps pessoais, sem log auditável de cada interação.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE 2 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo 02</div>
+    <p class="bridge-quote">
+      Para problemas refinados,<br/>
+      <span class="accent">soluções refinadas</span>.
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#solucao" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">A Solução</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- SOLUÇÃO -->
+<section class="solucao" id="solucao">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">02 · A Solução</div>
+    </div>
+    <h2 class="solucao-headline reveal delay-1">
+      <span>UM AGENTE</span>
+      <span class="accent">clínico digital</span>
+      <span class="outline">QUE TRABALHA</span>
+      <span>24 / 7.</span>
+    </h2>
+    <p class="section-lead reveal delay-2">
+      Não é um chatbot. É um <strong style="color:var(--champagne)">agente especialista em
+      triagem capilar</strong>, treinado com a árvore de decisão desenvolvida pelo José
+      Antonio Curti e calibrado com a visão clínica da Dra. Luciana Passoni. Conduz o
+      lead com a mesma sofisticação de um atendimento presencial — em qualquer canal,
+      em qualquer horário.
+    </p>
+
+    <div class="solucao-pillars">
+      <div class="pillar reveal delay-1">
+        <div class="pillar-num">— Pilar I</div>
+        <div class="pillar-title">Inteligência<br/>Clínica</div>
+        <div class="pillar-desc">
+          Conduz anamnese capilar completa: histórico, queixas, tipo de perda,
+          hábitos, expectativas. O lead chega à clínica já mapeado.
+        </div>
+      </div>
+      <div class="pillar reveal delay-2">
+        <div class="pillar-num">— Pilar II</div>
+        <div class="pillar-title">Direcionamento<br/>Consultivo</div>
+        <div class="pillar-desc">
+          Sugere o melhor tratamento e apresenta fornecedores parceiros de
+          forma consultiva — sem e-commerce direto, preservando o compliance.
+        </div>
+      </div>
+      <div class="pillar reveal delay-3">
+        <div class="pillar-num">— Pilar III</div>
+        <div class="pillar-title">Onipresença<br/>de Marca</div>
+        <div class="pillar-desc">
+          Plataforma própria + WhatsApp Business. Onde o lead estiver, a
+          experiência Passoni se mantém impecável.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE 3 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo 03</div>
+    <p class="bridge-quote">
+      Mas como tudo isso<br/>
+      <span class="accent">se conecta</span> na prática?
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#arquitetura" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">A Arquitetura</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- ARQUITETURA -->
+<section class="arquitetura" id="arquitetura">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">03 · Arquitetura</div>
+      <h2 class="section-title">Como o agente<br/><span class="accent">opera</span>.</h2>
+      <p class="section-lead">
+        Do primeiro toque do lead até o atendimento humano na clínica — um fluxo
+        rastreável, auditável e elegante. Cada conversa vira dado estratégico.
+      </p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-steps">
+        <div class="flow-step reveal delay-1">
+          <div class="flow-icon"><i class="fa-solid fa-user-plus"></i></div>
+          <div class="flow-label">Lead chega</div>
+          <div class="flow-desc">Instagram, site ou indicação</div>
+        </div>
+        <div class="flow-step reveal delay-2">
+          <div class="flow-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="flow-label">WhatsApp ou Web</div>
+          <div class="flow-desc">Canal preferido do paciente</div>
+        </div>
+        <div class="flow-step reveal delay-3">
+          <div class="flow-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="flow-label">Agente IA</div>
+          <div class="flow-desc">Anamnese clínica completa</div>
+        </div>
+        <div class="flow-step reveal delay-4">
+          <div class="flow-icon"><i class="fa-solid fa-stethoscope"></i></div>
+          <div class="flow-label">Triagem</div>
+          <div class="flow-desc">Diagnóstico preliminar</div>
+        </div>
+        <div class="flow-step reveal delay-5">
+          <div class="flow-icon"><i class="fa-solid fa-route"></i></div>
+          <div class="flow-label">Direcionamento</div>
+          <div class="flow-desc">Tratamento + fornecedor</div>
+        </div>
+        <div class="flow-step reveal delay-6">
+          <div class="flow-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="flow-label">Log Seguro</div>
+          <div class="flow-desc">Banco LGPD-compliant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE 4 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo 04</div>
+    <p class="bridge-quote">
+      O que, exatamente, entra<br/>
+      <span class="accent">na sua operação</span>.
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#entregaveis" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">Entregáveis</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- ENTREGÁVEIS -->
+<section class="entregaveis" id="entregaveis">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">04 · Entregáveis</div>
+      <h2 class="section-title">O que está<br/><span class="accent">incluído</span>.</h2>
+      <p class="section-lead">
+        Quatro pilares técnicos que, juntos, formam um ecossistema completo de
+        triagem inteligente — pensado para escalar com a Passoni Clinic.
+      </p>
+    </div>
+
+    <div class="entregaveis-grid">
+      <div class="entregavel reveal delay-1">
+        <div class="entregavel-num">— 01</div>
+        <div class="entregavel-icon"><i class="fa-solid fa-microchip"></i></div>
+        <h3 class="entregavel-title">Agente de IA<br/>com Prompt Personalizado</h3>
+        <p class="entregavel-desc">
+          Cérebro do sistema: treinado na árvore de decisão do Curti e calibrado
+          com o expertise clínico da Dra. Passoni. Conduz a triagem como um
+          especialista da própria clínica.
+        </p>
+        <ul class="entregavel-list">
+          <li>Anamnese capilar guiada (histórico, queixas, hábitos)</li>
+          <li>Identificação do tipo de perda capilar</li>
+          <li>Sugestão de tratamento alinhada ao protocolo Passoni</li>
+          <li>Apresentação consultiva de fornecedores parceiros</li>
+          <li>Tom de voz refinado e compatível com a marca</li>
+        </ul>
+      </div>
+
+      <div class="entregavel reveal delay-2">
+        <div class="entregavel-num">— 02</div>
+        <div class="entregavel-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+        <h3 class="entregavel-title">Plataforma Web<br/>Proprietária</h3>
+        <p class="entregavel-desc">
+          Interface de chat com identidade visual da Passoni Clinic e dashboard
+          administrativo para a equipe acompanhar cada atendimento em tempo real.
+        </p>
+        <ul class="entregavel-list">
+          <li>Chat de triagem com branding Passoni Clinic</li>
+          <li>Dashboard de atendimentos e métricas-chave</li>
+          <li>Filtros por status, tratamento sugerido e período</li>
+          <li>Acesso por níveis de permissão para a equipe</li>
+          <li>Visualização rápida do histórico de cada lead</li>
+        </ul>
+      </div>
+
+      <div class="entregavel reveal delay-3">
+        <div class="entregavel-num">— 03</div>
+        <div class="entregavel-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <h3 class="entregavel-title">Integração com<br/>WhatsApp Business</h3>
+        <p class="entregavel-desc">
+          Mesmo agente, mesma inteligência — agora no canal preferido do
+          paciente brasileiro. Triagem fluida, automatizada e indistinguível
+          de um atendimento humano de alto padrão.
+        </p>
+        <ul class="entregavel-list">
+          <li>WhatsApp Business API oficial (Meta)</li>
+          <li>Fluxo de triagem com identidade da clínica</li>
+          <li>Handoff para atendente humano quando necessário</li>
+          <li>Mensagens template e respostas rápidas</li>
+          <li>Logs salvos junto à plataforma web</li>
+        </ul>
+      </div>
+
+      <div class="entregavel reveal delay-4">
+        <div class="entregavel-num">— 04</div>
+        <div class="entregavel-icon"><i class="fa-solid fa-database"></i></div>
+        <h3 class="entregavel-title">Armazenamento<br/>& Segurança LGPD</h3>
+        <p class="entregavel-desc">
+          Banco de dados estruturado com histórico completo, auditável e em
+          total conformidade com a LGPD — tranquilidade jurídica e visibilidade
+          estratégica para a clínica.
+        </p>
+        <ul class="entregavel-list">
+          <li>Histórico completo de cada interação por lead</li>
+          <li>Visualização dos logs para a equipe clínica</li>
+          <li>Criptografia em trânsito e em repouso</li>
+          <li>Termo de consentimento LGPD integrado</li>
+          <li>Política de retenção e exclusão de dados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE 5 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo 05</div>
+    <p class="bridge-quote">
+      Sofisticação rápida.<br/>
+      <span class="accent">Sem atalhos</span>.
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#cronograma" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">O Cronograma</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- CRONOGRAMA -->
+<section class="cronograma" id="cronograma">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">05 · Cronograma</div>
+      <h2 class="section-title">De 6 a 8<br/><span class="accent">semanas</span> até o go-live.</h2>
+      <p class="section-lead">
+        Cinco etapas, marcos claros, entregas tangíveis. Cada fase termina com
+        validação da Passoni Clinic antes de seguir para a próxima.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal delay-1">
+        <div class="tl-week">— Semana 01</div>
+        <div class="tl-title">Imersão & Calibração Clínica</div>
+        <div class="tl-desc">
+          Workshops com a Dra. Passoni e o José Antonio Curti. Mapeamento da árvore
+          de decisão, validação do tom de voz, definição de critérios de triagem
+          e desenho da experiência conversacional.
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag">Discovery</span>
+          <span class="tl-tag">Árvore de decisão</span>
+          <span class="tl-tag">Brand voice</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-2">
+        <div class="tl-week">— Semanas 02 e 03</div>
+        <div class="tl-title">Construção do Agente de IA</div>
+        <div class="tl-desc">
+          Engenharia de prompt, treinamento do agente com a base clínica,
+          desenvolvimento da lógica de triagem e dos pontos de direcionamento
+          para fornecedores parceiros. Rodadas internas de testes com casos reais.
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag">Prompt engineering</span>
+          <span class="tl-tag">Testes clínicos</span>
+          <span class="tl-tag">QA interno</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-3">
+        <div class="tl-week">— Semanas 04 e 05</div>
+        <div class="tl-title">Plataforma Web & Dashboard</div>
+        <div class="tl-desc">
+          Desenvolvimento da interface de chat com identidade da Passoni Clinic,
+          dashboard de gestão para a equipe, sistema de logs e infraestrutura
+          de banco de dados LGPD-compliant.
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag">Front-end</span>
+          <span class="tl-tag">Back-end</span>
+          <span class="tl-tag">Banco de dados</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-4">
+        <div class="tl-week">— Semana 06</div>
+        <div class="tl-title">Integração WhatsApp Business</div>
+        <div class="tl-desc">
+          Setup da WhatsApp Business API, conexão do agente, configuração de
+          fluxos de mensagem, templates aprovados pela Meta e handoff humano.
+          Testes ponta-a-ponta com a equipe da clínica.
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag">WhatsApp API</span>
+          <span class="tl-tag">Handoff humano</span>
+          <span class="tl-tag">Templates Meta</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-5">
+        <div class="tl-week">— Semanas 07 e 08</div>
+        <div class="tl-title">Homologação, Treinamento & Go-Live</div>
+        <div class="tl-desc">
+          Testes finais com leads reais em ambiente controlado, treinamento da
+          equipe da clínica, ajustes de copy e fluxo, e lançamento oficial.
+          Início do acompanhamento mensal.
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag">Treinamento</span>
+          <span class="tl-tag">Go-live</span>
+          <span class="tl-tag">Suporte ativo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE 6 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo 06</div>
+    <p class="bridge-quote">
+      E quanto vale construir<br/>
+      <span class="accent">algo deste padrão</span>?
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#investimento" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">O Investimento</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- INVESTIMENTO -->
+<section class="investimento" id="investimento">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">06 · Investimento</div>
+      <h2 class="section-title">Estrutura<br/><span class="accent">transparente</span>.</h2>
+      <p class="section-lead">
+        Implementação única para construir o ecossistema completo + mensalidade
+        para manter, evoluir e otimizar a operação a cada mês.
+      </p>
+    </div>
+
+    <div class="invest-cards">
+      <div class="invest-card featured reveal delay-1">
+        <div class="invest-label">Setup Único</div>
+        <div class="invest-amount"><span class="invest-currency">R$</span>20.000<span style="font-size:.55em">,00</span></div>
+        <p class="invest-desc">
+          Desenvolvimento completo: agente de IA, plataforma web, dashboard,
+          integração WhatsApp, banco de dados seguro, treinamento da equipe
+          e go-live assistido. Pagamento facilitado em parcelas a combinar.
+        </p>
+        <div class="invest-includes">
+          <h4>Incluso na implementação</h4>
+          <ul>
+            <li>Agente de IA treinado e calibrado</li>
+            <li>Plataforma web + dashboard administrativo</li>
+            <li>Integração com WhatsApp Business API</li>
+            <li>Banco de dados LGPD-compliant</li>
+            <li>Identidade visual Passoni Clinic aplicada</li>
+            <li>Treinamento da equipe + documentação</li>
+            <li>Go-live assistido nas primeiras 2 semanas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="invest-card recurring reveal delay-2">
+        <div class="invest-label">Mensalidade</div>
+        <div class="invest-amount"><span class="invest-currency">R$</span>2.500<span style="font-size:.55em">,00</span><span class="invest-period">/mês</span></div>
+        <p class="invest-desc">
+          Plano de evolução contínua: o agente que entra no ar não é o mesmo
+          dali a 6 meses. Cada interação alimenta otimizações, refinamentos
+          de copy e melhorias de conversão.
+        </p>
+        <div class="invest-includes">
+          <h4>Incluso na recorrência</h4>
+          <ul>
+            <li>Manutenção evolutiva da plataforma</li>
+            <li>Ajustes contínuos de copy e tom de voz</li>
+            <li>Otimizações de integração (WhatsApp e Web)</li>
+            <li>Melhorias de conversão baseadas em dados</li>
+            <li>Suporte técnico prioritário</li>
+            <li>Monitoramento de uptime e segurança</li>
+            <li>Relatórios mensais de performance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-summary reveal delay-3">
+      <div class="invest-summary-text">
+        <h4>Total no primeiro ano</h4>
+        <p>R$ 20.000 (implementação) + 12× R$ 2.500 (mensalidade) — um ecossistema completo de triagem inteligente operando 24/7 para a Passoni Clinic.</p>
+      </div>
+      <div class="invest-summary-value">R$ 50.000</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE 7 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo 07</div>
+    <p class="bridge-quote">
+      Mas afinal,<br/>
+      <span class="accent">quem está por trás</span> disso?
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#porque" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">A Equipe</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- POR QUE NÓS -->
+<section class="porque" id="porque">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-eyebrow">07 · Por que nós</div>
+      <h2 class="section-title">Dois mundos.<br/><span class="accent">Uma execução.</span></h2>
+      <p class="section-lead">
+        Esta proposta nasce de um cruzamento raro: o rigor da medicina capilar
+        com a precisão da engenharia de inteligência artificial. A
+        <strong style="color:var(--champagne)">Allmatic Brasil</strong> orquestra a entrega
+        técnica unindo o expertise da Dra. Passoni e a inteligência do José Antonio Curti
+        em um único produto.
+      </p>
+    </div>
+
+    <div class="porque-grid">
+      <div class="person reveal delay-1">
+        <div class="person-mark">"</div>
+        <div class="person-role">Visão Clínica</div>
+        <h3 class="person-name">Dra. Luciana<br/>Passoni</h3>
+        <p class="person-bio">
+          Referência em ciência capilar de alto padrão, frente da Passoni Clinic.
+          Sua expertise diagnóstica é o padrão-ouro que o agente de IA aprende
+          a replicar — cada protocolo, cada pergunta, cada nuance da triagem
+          carrega a assinatura clínica que tornou a clínica reconhecida.
+        </p>
+        <div class="person-tags">
+          <span class="person-tag">Medicina Capilar</span>
+          <span class="person-tag">Passoni Clinic</span>
+          <span class="person-tag">Protocolos Clínicos</span>
+        </div>
+      </div>
+
+      <div class="person reveal delay-2">
+        <div class="person-mark">"</div>
+        <div class="person-role">Inteligência da Triagem</div>
+        <h3 class="person-name">José Antonio<br/>Curti</h3>
+        <p class="person-bio">
+          Autor da árvore de decisão que estrutura a triagem capilar. Une
+          conhecimento de mercado, comportamento de lead e lógica de negócio
+          em um fluxo testado — o cérebro tático que vai dentro do agente
+          e garante que cada decisão seja consistente e estratégica.
+        </p>
+        <div class="person-tags">
+          <span class="person-tag">Árvore de Decisão</span>
+          <span class="person-tag">Estratégia Comercial</span>
+          <span class="person-tag">Lead Qualification</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE 8 -->
+<div class="bridge">
+  <div class="bridge-inner reveal">
+    <div class="bridge-tag"><span class="dot"></span> Capítulo Final</div>
+    <p class="bridge-quote">
+      Agora só falta<br/>
+      <span class="accent">um sim</span>.
+    </p>
+    <div class="bridge-line"></div>
+    <a href="#aceite" class="bridge-arrow">
+      <span class="next-label">A seguir</span>
+      <span class="next-name">Aceite da Proposta</span>
+      <span class="arrow-icon"><i class="fa-solid fa-arrow-down"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta" id="aceite">
+  <div class="container">
+    <div class="cta-eyebrow reveal">Próximos Passos</div>
+    <h2 class="cta-title reveal delay-1">
+      Vamos transformar<br/>cada lead em uma<br/><span class="accent">experiência Passoni.</span>
+    </h2>
+    <p class="cta-text reveal delay-2">
+      Ao aceitar esta proposta, iniciamos imediatamente a fase de imersão clínica
+      e o cronograma de 6 a 8 semanas até o go-live. A confirmação acontece
+      direto pelo WhatsApp com <strong style="color:var(--champagne)">Eric Malzone</strong>.
+    </p>
+
+    <div class="cta-buttons reveal delay-3">
+      <a href="https://wa.me/5511966719633?text=Ol%C3%A1%20Eric%2C%20a%20Passoni%20Clinic%20aceita%20a%20proposta%20da%20Allmatic%20Brasil%20para%20o%20Agente%20de%20IA%20de%20triagem%20capilar.%20Vamos%20iniciar." target="_blank" class="btn btn-primary">
+        <i class="fa-brands fa-whatsapp"></i>
+        Aceitar Proposta
+      </a>
+    </div>
+
+    <div class="cta-contact reveal delay-4">
+      <div class="contact-block">
+        <div class="label">Confirmação</div>
+        <div class="value">Eric Malzone</div>
+      </div>
+      <div class="contact-block">
+        <div class="label">Canal</div>
+        <div class="value">WhatsApp</div>
+      </div>
+      <div class="contact-block">
+        <div class="label">Validade da proposta</div>
+        <div class="value">7 dias</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Proposta confidencial · Allmatic Brasil <span>×</span> Passoni Clinic · 2026
+</footer>
+
+<script>
+  // ============ NAV SCROLL ============
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    progress.style.width = scrollPercent + '%';
+  });
+
+  // ============ SCROLL REVEAL ============
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ============ MOBILE NAV ============
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.querySelector('nav ul');
+  navToggle?.addEventListener('click', () => {
+    if (navList.style.display === 'flex') {
+      navList.style.display = 'none';
+    } else {
+      navList.style.display = 'flex';
+      navList.style.position = 'absolute';
+      navList.style.top = '100%';
+      navList.style.left = '0';
+      navList.style.right = '0';
+      navList.style.flexDirection = 'column';
+      navList.style.background = 'rgba(10, 8, 5, 0.98)';
+      navList.style.padding = '24px 5vw';
+      navList.style.gap = '20px';
+      navList.style.borderBottom = '1px solid var(--border)';
+    }
+  });
+
+  document.querySelectorAll('nav ul a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 900) navList.style.display = 'none';
+    });
+  });
+
+  // ============ SMOOTH HOVER PARALLAX ON HERO ============
+  const heroTitle = document.querySelector('.hero-title');
+  document.querySelector('.hero')?.addEventListener('mousemove', (e) => {
+    if (window.innerWidth < 900) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 12;
+    const y = (e.clientY / window.innerHeight - 0.5) * 12;
+    heroTitle.style.transform = `translate(${x}px, ${y}px)`;
+    heroTitle.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+  });
+</script>
+
+</body>
+</html>
